@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Book Equipment</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#eef5ee;
+}
+
+header{
+background:green;
+color:white;
+text-align:center;
+padding:20px;
+font-size:25px;
+}
+
+.container{
+width:400px;
+margin:50px auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+width:100%;
+padding:12px;
+background:green;
+color:white;
+border:none;
+font-size:16px;
+cursor:pointer;
+border-radius:5px;
+}
+
+button:hover{
+background:darkgreen;
+}
+
+</style>
+
+<script>
+
+function bookEquipment(){
+
+var name=document.getElementById("name").value;
+var phone=document.getElementById("phone").value;
+var address=document.getElementById("address").value;
+var equipment=document.getElementById("equipment").value;
+
+if(name=="" || phone=="" || address=="" || equipment==""){
+alert("Please fill all details");
+}
+else{
+
+localStorage.setItem("name",name);
+localStorage.setItem("phone",phone);
+localStorage.setItem("address",address);
+localStorage.setItem("equipment",equipment);
+
+/* LINK TO DETAILS PAGE */
+
+window.location.href="details.html";
+
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+Equipment Booking
+</header>
+
+<div class="container">
+
+<h2>Book Equipment</h2>
+
+<input type="text" id="name" placeholder="Your Name">
+<input type="text" id="phone" placeholder="Phone Number">
+<input type="text" id="address" placeholder="Address">
+
+<select id="equipment">
+
+<option value="">Select Equipment</option>
+
+<option>Tractor</option>
+<option>Plough</option>
+<option>Harrow</option>
+<option>Rotavator</option>
+<option>Cultivator</option>
+<option>Power Tiller</option>
+<option>Earth Auger</option>
+<option>Seed Drill</option>
+<option>Precision Planter</option>
+<option>Transplanter</option>
+<option>Sprayer</option>
+<option>Drip Irrigation System</option>
+<option>Sprinkler System</option>
+<option>Fertilizer Spreader</option>
+<option>Combine Harvester</option>
+<option>Baler</option>
+<option>Thresher</option>
+<option>Grain Dryer</option>
+<option>Wheelbarrow</option>
+<option>Brush Cutter</option>
+
+</select>
+
+<button onclick="bookEquipment()">
+Book Equipment
+</button>
+
+</div>
+
+</body>
+</html>
